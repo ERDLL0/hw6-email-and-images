@@ -1,0 +1,89 @@
+tags:
+  - Contacts
+summary: Get all contacts
+operationId: getContacts
+description: Returns a paginated list of contacts for the authenticated user. Includes filtering by type and favorite status.
+security:
+  - bearerAuth: []
+parameters:
+  - name: page
+    in: query
+    description: Page number
+    schema:
+      type: integer
+      default: 1
+  - name: perPage
+    in: query
+    description: Items per page
+    schema:
+      type: integer
+      default: 10
+  - name: sortBy
+    in: query
+    description: Field to sort by
+    schema:
+      type: string
+      default: name
+  - name: sortOrder
+    in: query
+    description: Sort order
+    schema:
+      type: string
+      enum: [asc, desc]
+      default: asc
+  - name: isFavourite
+    in: query
+    description: Filter by favorite status
+    schema:
+      type: boolean
+  - name: type
+    in: query
+    description: Filter by contact type
+    schema:
+      type: string
+      enum: [work, home, personal]
+responses:
+  '200':
+    description: Successful response
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: "Successfully found contacts!"
+            data:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Contact.yaml'
+                page:
+                  type: integer
+                  example: 1
+                perPage:
+                  type: integer
+                  example: 10
+                totalItems:
+                  type: integer
+                  example: 100
+                totalPages:
+                  type: integer
+                  example: 10
+                hasPreviousPage:
+                  type: boolean
+                  example: false
+                hasNextPage:
+                  type: boolean
+                  example: true
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'

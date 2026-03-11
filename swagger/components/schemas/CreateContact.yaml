@@ -1,0 +1,27 @@
+type: object
+properties:
+  name:
+    type: string
+    example: "Jane Doe"
+  phoneNumber:
+    type: string
+    example: "+380981234568"
+  email:
+    type: string
+    format: email
+    example: "jane.doe@example.com"
+  isFavourite:
+    type: boolean
+    example: true
+  contactType:
+    type: string
+    enum: [work, home, personal]
+    example: home
+  photo:
+    type: string
+    format: binary
+    description: Optional image file to upload
+required:
+  - name
+  - phoneNumber
+  - contactType

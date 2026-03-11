@@ -1,0 +1,23 @@
+tags:
+  - Contacts
+summary: Delete a contact
+operationId: deleteContact
+description: Permanently removes a contact for the authenticated user.
+security:
+  - bearerAuth: []
+parameters:
+  - name: id
+    in: path
+    description: ID of the contact to delete
+    required: true
+    schema:
+      type: string
+responses:
+  '204':
+    description: Successfully deleted
+  '404':
+    description: Contact not found
+    content:
+      application/json:
+        schema:
+          $ref: '../../../components/schemas/Error.yaml'

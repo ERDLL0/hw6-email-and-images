@@ -1,0 +1,35 @@
+tags:
+  - Contacts
+summary: Create a new contact
+operationId: createContact
+description: Adds a new contact for the authenticated user. Support for uploading a photo via multipart/form-data.
+security:
+  - bearerAuth: []
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        $ref: '../../components/schemas/CreateContact.yaml'
+responses:
+  '201':
+    description: Contact created successfully
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: "Successfully created a contact!"
+            data:
+              $ref: '../../components/schemas/Contact.yaml'
+  '400':
+    description: Invalid request data
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'

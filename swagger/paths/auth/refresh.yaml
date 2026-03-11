@@ -1,0 +1,32 @@
+tags:
+  - Auth
+summary: Refresh session tokens
+operationId: refresh
+description: Generates a new access and refresh token using a valid refresh token from cookies.
+security: []
+responses:
+  '200':
+    description: Tokens successfully refreshed
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: "Successfully refreshed user's session!"
+            data:
+              type: object
+              properties:
+                accessToken:
+                  type: string
+                  example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  '401':
+    description: Invalid or expired refresh token
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'

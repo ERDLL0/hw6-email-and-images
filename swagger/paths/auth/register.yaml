@@ -1,0 +1,63 @@
+tags:
+  - Auth
+summary: Register a new user
+operationId: register
+description: Creates a new user account with name, email and password.
+security: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - name
+          - email
+          - password
+        properties:
+          name:
+            type: string
+            example: "John Doe"
+          email:
+            type: string
+            format: email
+            example: "john.doe@example.com"
+          password:
+            type: string
+            format: password
+            example: "password123"
+responses:
+  '201':
+    description: User successfully registered
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: "Successfully registered a user!"
+            data:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: "John Doe"
+                email:
+                  type: string
+                  example: "john.doe@example.com"
+  '400':
+    description: Validation error
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'
+  '409':
+    description: Email already in use
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'

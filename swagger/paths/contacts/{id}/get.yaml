@@ -1,0 +1,27 @@
+tags:
+  - Contacts
+summary: Get contact by ID
+operationId: getContactById
+description: Returns a single contact by its unique identifier.
+security:
+  - bearerAuth: []
+parameters:
+  - name: id
+    in: path
+    description: ID of the contact to retrieve
+    required: true
+    schema:
+      type: string
+responses:
+  '200':
+    description: Successful response
+    content:
+      application/json:
+        schema:
+          $ref: '../../../components/schemas/Contact.yaml'
+  '404':
+    description: Contact not found
+    content:
+      application/json:
+        schema:
+          $ref: '../../../components/schemas/Error.yaml'

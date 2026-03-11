@@ -1,0 +1,15 @@
+tags:
+  - Auth
+summary: Log out a user
+operationId: logout
+description: Ends the user session by clearing the refresh token from the database.
+security: []
+responses:
+  '204':
+    description: Logout successful
+  '401':
+    description: User must be logged in to logout
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/Error.yaml'
